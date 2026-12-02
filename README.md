@@ -36,6 +36,7 @@ ROS-X is a modular research platform for autonomous maritime systems. The vessel
 - Remote vessel monitoring
 - Human-in-the-loop teleoperation
 - Mission planning and execution
+- Local and global path planning
 
 ---
 
@@ -120,7 +121,7 @@ The ROS 2 stack is organized into four packages:
 |---|---|
 | `xros_control` | Mode/state management and joystick-driven vessel control |
 | `xros_automation` | Heading-hold PID controller |
-| `xros_path_planning` | Waypoint route and Point-of-Interest (POI) services |
+| `xros_path_planning` | Waypoint route, Point-of-Interest (POI) services, Global and Local path planning, Navigation Actions|
 | `data_interfaces` | Shared custom messages and services (`Actuators`, `Poi`, waypoint/POI services) |
  
 ```text
@@ -147,7 +148,11 @@ The ROS 2 stack is organized into four packages:
     ├──────────────────────────────────────────────────────┤
     │  Mission Layer (xros_path_planning)                  │
     │  waypoint_handler  ──► route / current waypoint (srv)│
-    │  poi_handler        ──► points of interest (srv)     │
+    │  poi_handler       ──► points of interest (srv)      │
+    |  go_to_wp_action   ──► mission progress,             |
+    |                        heading and bearing monitoring|
+    |                        (action)                      |
+    |  dwa               ──► collision avoidance algorithm |
     └──────────────────────────┬───────────────────────────┘
                                │
                                ▼
@@ -164,7 +169,7 @@ The current graph, as brought up by `xros_bringup.launch.py`:
 <div align="center">
 <table>
   <tr>
-    <td align="center"><img width="1544" height="536" alt="Screenshot from 2026-07-10 14-20-44" src="https://github.com/user-attachments/assets/5887b750-d3ef-420a-ae6f-f8a7e47824c0" />
+    <td align="center"><img width="5666" height="2297" alt="rosgraph" src="https://github.com/user-attachments/assets/9c5a7513-03c7-4a51-bb3f-710044e194b8" />
 </td>
   </tr>
   <tr>
@@ -172,8 +177,7 @@ The current graph, as brought up by `xros_bringup.launch.py`:
   </tr>
 </table>
 </div>
- 
-`vessel_control` is the central node: it reads joystick axes, the active operating mode, and live IMU heading, then drives the three thrusters directly for **normal** and **bow** manual modes, or hands heading control to `heading_pid` for the **crab** mode, applying its output (`pid_effort`) to the bow thruster for automatic heading hold.
+
  
 ---
  
@@ -197,7 +201,7 @@ The physical sensor suite (GPS NEO-M6, MPU6050 IMU, magnetometer, DHT11, VL53L0X
  
 ---
  
-## Vessel Control
+## Vessel Manual Control
  
 The vessel is controlled through three independently driven thrusters — **left**, **right**, and an **independently steerable bow thruster** — coordinated by `vessel_control` based on the active operating mode:
  
