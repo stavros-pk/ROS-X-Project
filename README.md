@@ -270,7 +270,47 @@ All five outputs (`left_thrust`, `right_thrust`, `bow_thrust`, `left_pos`, `righ
 | **Crab** | Strafe thrust + direction | PID-controlled | ❌ | ✅ | Automatic (PID hold) |
 | **Idle / Emergency** | Off | Off | ❌ | ❌ | — |
 ---
- 
+
+## Autonomous Mission Control
+
+The autonomous navigation system of ROS-X is being developed around a combination of global path planning, local trajectory planning, sensor integration and collision avoidance.
+
+The main objective is to enable the vessel to navigate autonomously between predefined waypoints while continuously interpreting its surroundings and adapting its movement to avoid obstacles and maintain a safe trajectory.
+
+Development is currently focused on implementing the Dynamic Window Approach (DWA) as the local path-planning algorithm. The algorithm is being developed and tested in a simulated environment using Gazebo and the VRX (Virtual RobotX) framework. This simulation-first approach allows navigation algorithms, vessel dynamics and control strategies to be evaluated before deployment on the physical vessel.
+
+### Dynamic Window Approach (DWA)
+
+The Dynamic Window Approach is a reactive local path-planning algorithm that evaluates multiple possible velocity commands and selects the most suitable movement based on safety, goal direction and navigation efficiency.
+
+Rather than following a fixed trajectory, DWA continuously generates and evaluates possible future movements using the vessel's current state and surrounding obstacles.
+
+This continuous replanning process allows the vessel to adapt its movement dynamically when encountering obstacles or changes in the navigation environment.
+
+#### Trajectory Generation and Collision Avoidance
+
+The DWA planner generates multiple candidate trajectories representing possible future vessel movements.
+
+Each candidate is evaluated using the vessel's current velocity, heading and physical constraints. The algorithm predicts the resulting movement over a configurable time horizon.
+
+To evaluate collision risk, obstacles are transformed into the vessel's local coordinate frame.
+
+In this reference frame, the vessel is positioned at the origin, with its forward and lateral directions defining the coordinate axes.
+
+The vessel's physical footprint is approximated using an ellipse. This allows the algorithm to evaluate the distance between the hull and nearby obstacles instead of treating the vessel as a single point.
+
+The resulting clearance measurement is used to determine whether a candidate trajectory is geometrically valid.
+
+<table>
+  <tr>
+    <td align="center"><img width="2720" height="1360" alt="ellipse_clearance_geometry" src="https://github.com/user-attachments/assets/68a0c74b-6195-48fe-8f92-a9aa5ed8288a" /></td>
+    <td align="center"><img width="2720" height="1500" alt="trajectory_scoring_fan" src="https://github.com/user-attachments/assets/c6675c81-fce5-484e-8768-7d7c16bafe4c" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><b>Dynamic Window Approach- Clearance & Scoring procedure</b></td>
+  </tr>
+</table>
+
 ## Remote Teleoperation
  
 The vessel — simulated or physical — is driven the same way: joystick input published on `/xros/joy` flows into `mode_selector` and `manual_operation_mode` for state control, and into `vessel_control` for direct thrust/steering commands.
