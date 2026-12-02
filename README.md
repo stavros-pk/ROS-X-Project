@@ -319,9 +319,11 @@ A custom WAM-V model has been configured for ROS-X development. The model extend
 
 <table>
   <tr>
-    <td align="center"><img width="1920" height="1080" alt="Screenshot from 2026-12-02 15-23-54" src="https://github.com/user-attachments/assets/f7565289-8809-48bf-98b6-eb93534dcd1c" /></td>
-    <td align="center"><img width="1920" height="1080" alt="Screenshot from 2026-12-02 15-23-44" src="https://github.com/user-attachments/assets/f2e1330c-dc6e-4405-bea7-7330c1dc83a1" /></td>
     <td align="center"><img width="1920" height="1080" alt="Screenshot from 2026-12-02 15-23-36" src="https://github.com/user-attachments/assets/56fa8416-029a-4711-9c79-2f13a6afe45f" /></td>
+    <td align="center"><img width="1920" height="1080" alt="Screenshot from 2026-12-02 15-23-44" src="https://github.com/user-attachments/assets/f2e1330c-dc6e-4405-bea7-7330c1dc83a1" /></td>
+    <td align="center"><img width="1920" height="1080" alt="Screenshot from 2026-12-02 15-23-54" src="https://github.com/user-attachments/assets/f7565289-8809-48bf-98b6-eb93534dcd1c" /></td>
+    
+    
   </tr>
   <tr>
     <td colspan="3" align="center"><b>Dynamic Window Approach- Clearance & Scoring</b></td>
