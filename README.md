@@ -18,6 +18,7 @@
 - [ROS Graph](#ros-graph)
 - [Sensor Suite](#sensor-suite)
 - [Vessel Control](#vessel-control)
+- [Autonomous Mission Control](#autonomous-mission-control)
 - [Remote Teleoperation](#remote-teleoperation)
 - [Dashboard](#dashboard)
 - [Hardware](#hardware)
