@@ -342,7 +342,7 @@ The hardware used in this project can be summarized in the following table:
 - [x] Web dashboard (telemetry + command)
 
 ### Navigation
-- [ ] Waypoint navigation
+- [x] Waypoint navigation
 - [ ] Path planning
 - [ ] Autonomous return-to-home
 
@@ -351,7 +351,7 @@ The hardware used in this project can be summarized in the following table:
 - [ ] Heading stabilisation
 
 ### Perception
-- [ ] Obstacle avoidance
+- [x] Obstacle avoidance
 - [ ] Camera-based detection
 - [ ] Shoreline awareness
 
