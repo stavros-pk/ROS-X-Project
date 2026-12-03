@@ -327,7 +327,7 @@ A custom WAM-V model has been configured for ROS-X development. The model extend
     
   </tr>
   <tr>
-    <td colspan="3" align="center"><b>Dynamic Window Approach- Clearance & Scoring</b></td>
+    <td colspan="3" align="center"><b>Dynamic obstacle avoidance using DWA algorithm</b></td>
   </tr>
 </table>
 
