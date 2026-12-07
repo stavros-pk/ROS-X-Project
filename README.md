@@ -170,7 +170,7 @@ The current graph, as brought up by `xros_bringup.launch.py`:
 <div align="center">
 <table>
   <tr>
-    <td align="center"><img width="5666" height="2297" alt="rosgraph" src="https://github.com/user-attachments/assets/9c5a7513-03c7-4a51-bb3f-710044e194b8" />
+    <td align="center"><img width="6955" height="1859" alt="rosgraph" src="https://github.com/user-attachments/assets/1ba81423-9e70-42e8-af8f-5ddc63cd1a0e" />
 </td>
   </tr>
   <tr>
