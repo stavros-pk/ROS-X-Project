@@ -280,6 +280,9 @@ The main objective is to enable the vessel to navigate autonomously between pred
 
 Development is currently focused on implementing the Dynamic Window Approach (DWA) as the local path-planning algorithm. The algorithm is being developed and tested in a simulated environment using Gazebo and the VRX (Virtual RobotX) framework. This simulation-first approach allows navigation algorithms, vessel dynamics and control strategies to be evaluated before deployment on the physical vessel.
 
+
+*The DWA code is provided upon request [contact info](#contact-info)*
+
 ### Dynamic Window Approach (DWA)
 
 The Dynamic Window Approach is a reactive local path-planning algorithm that evaluates multiple possible velocity commands and selects the most suitable movement based on safety, goal direction and navigation efficiency.
@@ -447,6 +450,11 @@ ROS-X is being developed as a research platform for autonomous maritime systems,
 
 ---
 
+### Contact Info
+
+Email: stavrospapakou@gmail.com
+
+---
 ### Acknowledgements
 
 - ROS 2 Community
